@@ -46,6 +46,6 @@ swiftc -parse-as-library -O \
   -o "$APP/Contents/MacOS/VoiceCalcStudio"
 cp "$BUILD_ROOT/Info.plist" "$APP/Contents/Info.plist"
 plutil -lint "$APP/Contents/Info.plist"
-codesign --force --deep --sign - "$APP"
+python3 "$ROOT/sign_local_app.py" "$APP" "com.gmperkinsmba.voicecalcstudio.native"
 codesign --verify --deep --strict --verbose=2 "$APP"
 echo "Built $APP"

@@ -26,7 +26,7 @@ On first use, macOS may ask for microphone and speech access. Settings shows eac
 
 Build output is written to `native/dist/Voice Calculator.app`. The installer targets `~/Applications/Voice Calculator.app`. It refuses an existing destination unless you pass `--replace-voice-calculator`, and then replaces only an app with this native bundle identifier. It never targets the browser app.
 
-The build is ad-hoc signed for local use and is not notarized or Developer ID signed. macOS may require local security approval, and privacy permissions can need renewal after rebuilding.
+The build is ad-hoc signed by default for local use and is not notarized or Developer ID signed. macOS may require local security approval, and privacy permissions can need renewal after rebuilding.
 
 ## Browser mode (optional)
 
@@ -84,3 +84,7 @@ defaults delete com.gmperkinsmba.voicecalcstudio.native
 ## License
 
 Original code is released under the MIT License. See [LICENSE](LICENSE).
+
+## Keep macOS permissions across local builds
+
+To reuse a signing identity, save its 40-character certificate SHA-1 fingerprint in `~/.config/macos-app-signing/com.gmperkinsmba.voicecalcstudio.native`. Use a code-signing identity in your Mac keychain. Keep the private key in Keychain. Run the usual build command. The first change of identity can require new privacy approvals. If the configured signature fails verification, the build stops.
